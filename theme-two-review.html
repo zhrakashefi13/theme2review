@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme Two Review 🌈</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS","Comic Sans MS",Arial,sans-serif;color:#3b2a63;
+background:linear-gradient(160deg,#ffd6ee 0%,#e2d0ff 42%,#bdeeff 78%,#fff3b8 100%);background-attachment:fixed}
+.wrap{max-width:620px;margin:0 auto;padding:16px 14px 40px}
+h1{margin:6px 0 2px;text-align:center;font-size:30px;color:#c2185b;text-shadow:0 2px 0 #fff}
+.sub{text-align:center;margin:0 0 12px;font-size:15px;color:#6a4fb3;font-weight:bold}
+.card{background:#fff;border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 6px 0 rgba(150,100,220,.25),0 10px 22px rgba(120,80,200,.18);border:3px solid #fff}
+.screen{display:none}
+button{font-family:inherit;cursor:pointer}
+.big{display:block;width:100%;margin:10px 0;padding:15px 16px;border:0;border-radius:18px;color:#fff;font-size:19px;font-weight:bold;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .08s}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.big small{display:block;font-size:13px;font-weight:normal;opacity:.95;margin-top:2px}
+.c1{background:#ff5fa2}.c2{background:#ff9f1c}.c3{background:#2ec4b6}.c4{background:#8e6bff}.c5{background:#3d9bff}.c6{background:#ef6f6c}.c7{background:#4cc76b}.c8{background:#b05cd6}
+.ghost{background:#fff;color:#6a4fb3;border:3px solid #d9c7ff;box-shadow:0 4px 0 #d9c7ff;text-align:center;font-size:16px;padding:11px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:15px;color:#6a4fb3}
+.barbg{height:12px;border-radius:8px;background:#efe6ff;margin:8px 0 10px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ff5fa2,#ff9f1c,#4cc76b);border-radius:8px;transition:width .3s}
+.lbl{font-size:14px;font-weight:bold;color:#8e6bff;margin-bottom:6px}
+.q{font-size:22px;line-height:1.45;margin:8px 0 12px;font-weight:bold}
+.gap{display:inline-block;min-width:60px;border-bottom:4px dotted #ff5fa2;color:#ff5fa2;text-align:center}
+.clue{background:#fff7d6;border-radius:14px;padding:8px 12px;margin:6px 0 10px;font-size:17px}
+.opt{display:block;width:100%;margin:8px 0;padding:13px 14px;border-radius:16px;border:3px solid #e2d4ff;background:#faf6ff;color:#3b2a63;font-size:19px;font-weight:bold;text-align:left}
+.opt:active{background:#f0e6ff}
+.opt.good{background:#d9f8df;border-color:#4cc76b}
+.opt.bad{background:#ffe0e0;border-color:#ef6f6c}
+.fb{display:none;border-radius:16px;padding:12px 14px;margin:10px 0;font-size:17px;line-height:1.4}
+.fb.good{display:block;background:#e5fbe9;color:#1c7a36}
+.fb.bad{display:block;background:#ffe9e9;color:#a4262c}
+.act{display:block;width:100%;padding:14px;border:0;border-radius:16px;background:#ff5fa2;color:#fff;font-size:19px;font-weight:bold;margin-top:8px;box-shadow:0 5px 0 #c2185b}
+.act:disabled{opacity:.45}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.slot{min-height:64px;border:3px dashed #c8b0ff;border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;background:#fcf9ff;align-items:center}
+.slot.good{border-color:#4cc76b;background:#effcf1}.slot.bad{border-color:#ef6f6c;background:#fff1f1}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;min-height:50px}
+.chip{border:0;border-radius:14px;padding:10px 14px;font-size:20px;font-weight:bold;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.chip:active{transform:translateY(2px)}
+.emoji{font-size:64px;text-align:center;margin:4px 0}
+.pattern{font-size:30px;letter-spacing:4px;text-align:center;margin:6px 0 12px;font-weight:bold;color:#8e6bff;word-break:break-all}
+input[type=text]{width:100%;padding:13px;border-radius:16px;border:3px solid #d9c7ff;font-size:24px;text-align:center;font-family:inherit;color:#3b2a63}
+input[type=text]:focus{outline:none;border-color:#ff5fa2}
+.combo{margin-top:6px;font-weight:bold;color:#ff7a00}
+.end{text-align:center}.end .stars{font-size:44px;margin:6px 0}.end .msg{font-size:22px;font-weight:bold;margin:6px 0 12px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:15px}
+th,td{border:2px solid #e2d4ff;padding:6px 8px;text-align:left}th{background:#f2e9ff}
+h3{margin:14px 0 4px;color:#c2185b}
+.theme{font-size:13px;text-align:center;color:#6a4fb3;background:#fff;border-radius:14px;padding:6px;margin:6px 0 0}
+.fall{position:fixed;top:-40px;font-size:28px;z-index:99;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.9}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Theme Two Review 🌈</h1>
+<p class="sub">🎀 Jobs • Communities • Teamwork 🎀</p>
+
+<!-- MENU -->
+<div id="menu" class="screen">
+  <div class="card">
+    <button class="big c1" data-mode="wo">🧩 Build the Sentence<small>Put the words in the right order</small></button>
+    <button class="big c3" data-mode="spell">🎧 Dictation<small>Listen and write the word</small></button>
+    <button class="big c5" data-mode="tf">✅ True or False ❌<small>Is the sentence correct?</small></button>
+    <button class="big c2" data-mode="fill">🍭 Fill the Gap<small>Choose the missing word</small></button>
+    <button class="big c4" data-mode="adds">➕ Add -s or No -s?<small>Does the verb take -s? 🔤</small></button>
+    <button class="big c6" data-mode="who">🕵️‍♀️ Who Is It?<small>Look at the verb and find the subject</small></button>
+    <button class="big c7" data-mode="qword">❓ Question Words<small>Who? What? Where? When? Why? How?</small></button>
+    <button class="big c8" id="tipsbtn">📒 Cheat Sheet<small>Read the rules first</small></button>
+  </div>
+  <div class="theme">🤝 How We Organize Ourselves: collaboration, responsibility and communities 🌍</div>
+</div>
+
+<!-- SUB MENU -->
+<div id="sub" class="screen">
+  <div class="card"><div id="subtitle" class="q" style="text-align:center"></div><div id="subbtns"></div>
+  <button id="subback" class="big ghost">⬅ Back</button></div>
+</div>
+
+<!-- TIPS -->
+<div id="tips" class="screen">
+  <div class="card">
+    <div class="q" style="text-align:center">📒 Cheat Sheet</div>
+    <h3>🌟 want to</h3>
+    <table><tr><th>Subject</th><th>Positive</th><th>Negative</th><th>Question</th></tr>
+    <tr><td>I / you / we / they</td><td>want to</td><td>don't want to</td><td>Do ... want to ...?</td></tr>
+    <tr><td>he / she / it</td><td>wants to</td><td>doesn't want to</td><td>Does ... want to ...?</td></tr></table>
+    <p>After <b>doesn't</b> and <b>Does</b>, the verb has no -s: She doesn't <b>want</b>. Does she <b>want</b>?</p>
+    <h3>⭐ Present simple</h3>
+    <table><tr><th>Subject</th><th>Verb</th><th>Example</th></tr>
+    <tr><td>I / you / we / they / many</td><td>no -s</td><td>Doctors help people.</td></tr>
+    <tr><td>he / she / it / one</td><td>-s or -es</td><td>A nurse helps people.</td></tr></table>
+    <p>teach → teach<b>es</b>, fix → fix<b>es</b>, watch → watch<b>es</b>, go → go<b>es</b>, study → stud<b>ies</b>, have → <b>has</b>.<br>
+    Negative: don't / doesn't + verb (no -s). Question: Do / Does + subject + verb (no -s).</p>
+    <h3>❓ Question words</h3>
+    <table><tr><th>Word</th><th>Asks about</th><th>Example</th></tr>
+    <tr><td>Who</td><td>a person</td><td>Who helps sick people?</td></tr>
+    <tr><td>What</td><td>a thing</td><td>What does a baker make?</td></tr>
+    <tr><td>Where</td><td>a place</td><td>Where does a nurse work?</td></tr>
+    <tr><td>When</td><td>a time</td><td>When does school start?</td></tr>
+    <tr><td>Why</td><td>a reason</td><td>Why do you study?</td></tr>
+    <tr><td>How</td><td>the way</td><td>How do you go to school?</td></tr></table>
+    <p>Question word + do/does + subject + verb: <b>Where does a nurse work?</b></p>
+    <h3>⏰ at / in / on</h3>
+    <table><tr><th>Word</th><th>Use with</th><th>Examples</th></tr>
+    <tr><td>at</td><td>clock times, night</td><td>at 8 o'clock, at night</td></tr>
+    <tr><td>on</td><td>days</td><td>on Monday, on Fridays</td></tr>
+    <tr><td>in</td><td>parts of the day, months, seasons</td><td>in the morning, in May, in winter</td></tr></table>
+    <button id="tipsback" class="big ghost">⬅ Back</button>
+  </div>
+</div>
+
+<!-- WORD ORDER -->
+<div id="wo" class="screen"><div class="card">
+  <div class="top"><span id="wprog"></span><span id="wscore"></span></div>
+  <div class="barbg"><div id="wbar" class="bar"></div></div>
+  <div class="lbl" id="wround">🧩 Tap the words to make a sentence</div>
+  <div id="wslot" class="slot"></div>
+  <div id="wbank" class="bank"></div>
+  <div class="row"><button id="wclear" class="big ghost" style="margin:0">🧹 Clear</button><button id="wmenu" class="big ghost" style="margin:0">🏠 Menu</button></div>
+  <div id="wfb" class="fb"></div>
+  <button id="wact" class="act">Check ✓</button>
+</div></div>
+
+<!-- DICTATION -->
+<div id="game" class="screen"><div class="card">
+  <div class="top"><span id="prog"></span><span id="score"></span></div>
+  <div class="barbg"><div id="bar" class="bar"></div></div>
+  <div class="lbl" id="roundlabel">🎧 Listen and write the word</div>
+  <div id="emoji" class="emoji"></div>
+  <div id="pattern" class="pattern"></div>
+  <div class="row"><button id="listen" class="big c3" style="margin:0;text-align:center">🔊 Word</button><button id="listens" class="big c5" style="margin:0;text-align:center">🔊 Sentence</button></div>
+  <button id="hint" class="big ghost" style="text-align:center;margin-top:10px">💡 Show first letter</button>
+  <input id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here ✏️">
+  <div id="gfb" class="fb"></div>
+  <button id="act" class="act">Check ✓</button>
+  <button id="gmenu" class="big ghost" style="text-align:center">🏠 Menu</button>
+</div></div>
+
+<!-- QUIZ -->
+<div id="quiz" class="screen"><div class="card">
+  <div class="top"><span id="qprog"></span><span id="qscore"></span></div>
+  <div class="barbg"><div id="qbar" class="bar"></div></div>
+  <div class="lbl" id="qlbl"></div>
+  <div id="qclue" class="clue" style="display:none"></div>
+  <div id="qtext" class="q"></div>
+  <div id="qopts"></div>
+  <div id="qfb" class="fb"></div>
+  <button id="qnext" class="act" style="display:none">Next ➜</button>
+  <button id="qmenu" class="big ghost" style="text-align:center">🏠 Menu</button>
+</div></div>
+
+<!-- END -->
+<div id="end" class="screen"><div class="card end">
+  <div id="stars" class="stars"></div>
+  <div id="emsg" class="msg"></div>
+  <div id="escore" style="font-size:20px;margin-bottom:10px"></div>
+  <button id="retry" class="big c1" style="text-align:center;display:none">🔁 Practice my mistakes</button>
+  <button id="again" class="big c3" style="text-align:center">🎲 Play again</button>
+  <button id="emenu" class="big ghost" style="text-align:center">🏠 Menu</button>
+</div></div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+var UNIT_NAMES={"1":"Part 1: want to + Jobs 👩‍⚕️","2":"Part 2: Present Simple 🌟","3":"Part 3: Wh- Questions ❓","4":"Part 4: at / in / on ⏰","s":"Sue and Drew 👶","p":"Pup Camps Out ⛺"};
+var UNIT_CLASS={"1":"c1","2":"c2","3":"c3","4":"c4","s":"c5","p":"c7"};
+
+/* [sentence in correct order, unit] */
+var WO=[
+["I want to be a doctor.","1"],
+["She wants to be a teacher.","1"],
+["He doesn't want to be a pilot.","1"],
+["Do you want to help sick people?","1"],
+["What does she want to be?","1"],
+["They want to build a school.","1"],
+["My brother wants to be a firefighter.","1"],
+["Does he want to be a chef?","1"],
+["I don't want to work at night.","1"],
+["Nora wants to bake bread for everyone.","1"],
+["A nurse helps sick people.","2"],
+["The baker doesn't sell shoes.","2"],
+["Does a firefighter drive a fire truck?","2"],
+["Doctors don't work in a bakery.","2"],
+["My mother works in a hospital.","2"],
+["Do farmers grow vegetables?","2"],
+["The librarian doesn't make bread.","2"],
+["Bus drivers drive big buses.","2"],
+["Does the chef cook in a restaurant?","2"],
+["She watches the baby carefully.","2"],
+["Where does a nurse work?","3"],
+["What does a firefighter do?","3"],
+["Who helps sick people?","3"],
+["When does the baker start work?","3"],
+["Why do doctors wear masks?","3"],
+["How do you go to school?","3"],
+["What time does the shop open?","3"],
+["Where do teachers work?","3"],
+["Who teaches you English?","3"],
+["How does he fix the car?","3"],
+["The shop opens at nine o'clock.","4"],
+["Bakers work in the morning.","4"],
+["My dad works on Saturdays.","4"],
+["The nurse starts work at seven o'clock.","4"],
+["We have English on Monday.","4"],
+["Firefighters work at night.","4"],
+["She goes to school in the morning.","4"],
+["The library opens on Sunday.","4"],
+["My birthday is in May.","4"],
+["The class starts at eight thirty.","4"]
+].map(function(r){return {a:r[0],u:r[1]}});
+
+/* [dictation word, emoji, sentence, unit] */
+var DICT=[
+["brother","👦","He is my little brother.","s"],
+["remember","🧠","I remember when you did that.","s"],
+["picture","🖼️","We looked at a picture book.","s"],
+["sofa","🛋️","Drew stood up on the sofa.","s"],
+["mess","🍝","Drew made a mess.","s"],
+["grabbed","✊","Drew grabbed the cat.","s"],
+["gently","🪶","I helped him pet the cat gently.","s"],
+["quiet","🤫","I will sing some quiet songs.","s"],
+["busy","🏃‍♀️","Drew has had a busy day.","s"],
+["sleep","😴","Now he needs to sleep.","s"],
+["crying","😢","I can hear Drew crying.","s"],
+["babies","👶","Babies can be lots of fun.","s"],
+["toddlers","🧒","Toddlers learn to talk and walk.","s"],
+["parents","👨‍👩‍👧","Parents help babies grow.","s"],
+["family","👪","Other family members help too.","s"],
+["babysitter","🍼","A babysitter keeps babies safe.","s"],
+["camping","🏕️","Pup is camping with Mother and Father.","p"],
+["stream","🏞️","They fished at the stream.","p"],
+["tent","⛺","I would love to put up a tent.","p"],
+["fire","🔥","I would love to build a fire.","p"],
+["scare","😱","I would love to scare a bear.","p"],
+["supper","🍲","After supper, you need to sleep.","p"],
+["beautiful","🌸","It is a beautiful place.","p"],
+["straight","📏","Put the tent up straight.","p"]
+].map(function(r){return {w:r[0],e:r[1],s:r[2],u:r[3]}});
+
+/* [statement, true?, explanation, unit] */
+var TF=[
+["She want to be a nurse.",false,"With she, we say wants: She wants to be a nurse.","1"],
+["They want to help people.",true,"With they, we say want (no s).","1"],
+["Does he wants to be a doctor?",false,"After does, the verb has no -s: Does he want to be a doctor?","1"],
+["I don't want to be a pilot.",true,"don't + want: no -s.","1"],
+["He doesn't wants to work at night.",false,"After doesn't, use want (no -s): He doesn't want to work at night.","1"],
+["We want to be teachers.",true,"With we, we say want.","1"],
+["Do you want to help the community?",true,"Do + you + want to + verb.","1"],
+["My sister don't want to be a baker.",false,"My sister = she, so we say doesn't.","1"],
+["A nurse helps sick people.",true,"A nurse = she/he, so the verb has -s: helps.","2"],
+["Farmers grows vegetables.",false,"Farmers = they, so no -s: Farmers grow vegetables.","2"],
+["The dentist fix teeth.",false,"The dentist = he/she, so fixes (-es).","2"],
+["My mother doesn't work at night.",true,"doesn't + work (no -s).","2"],
+["Do the children goes to school?",false,"After do, no -s: Do the children go to school?","2"],
+["She studies English.",true,"study → studies (y → ies).","2"],
+["He have a red car.",false,"He has a red car. (have → has)","2"],
+["They doesn't like fish.",false,"They = don't: They don't like fish.","2"],
+["We use Where to ask about a place.",true,"Where asks about a place.","3"],
+["We use Who to ask about a time.",false,"Who asks about a person. When asks about a time.","3"],
+["We use When to ask about a time.",true,"When asks about a time.","3"],
+["We use Why to ask about a reason.",true,"Why asks about a reason.","3"],
+["What does he works?",false,"After does, no -s: What does he work?","3"],
+["Where do she live?",false,"She needs does: Where does she live?","3"],
+["How does she go to school?",true,"How + does + she + go: correct!","3"],
+["Who helps you?",true,"After Who, the verb often has -s: Who helps you?","3"],
+["We say \"at 7 o'clock\".",true,"Use at with clock times.","4"],
+["We say \"in Monday\".",false,"We say on Monday. Use on with days.","4"],
+["We say \"in the morning\".",true,"Use in with parts of the day.","4"],
+["We say \"in night\".",false,"We say at night.","4"],
+["We say \"at May\".",false,"We say in May. Use in with months.","4"],
+["We say \"on my birthday\".",true,"Use on with special days.","4"],
+["We say \"in July\".",true,"Use in with months.","4"],
+["We say \"on 8 o'clock\".",false,"We say at 8 o'clock.","4"]
+].map(function(r){return {s:r[0],t:r[1],x:r[2],u:r[3]}});
+
+/* [sentence with ____, answer, [3 wrong options], unit] */
+var FILL=[
+["I ____ to be a teacher.","want",["wants","wanting","to wants"],"1"],
+["He ____ to be a firefighter.","wants",["want","wanting","to want"],"1"],
+["My sister ____ want to be a pilot.","doesn't",["don't","isn't","not"],"1"],
+["They ____ want to work at night.","don't",["doesn't","aren't","no"],"1"],
+["____ you want to help people?","Do",["Does","Are","Is"],"1"],
+["____ she want to be a doctor?","Does",["Do","Is","Are"],"1"],
+["We want ____ be helpers.","to",["for","too","at"],"1"],
+["Mina wants ____ a baker.","to be",["be","being","to being"],"1"],
+["The girls ____ to be police officers.","want",["wants","wanting","to want"],"1"],
+["What ____ your brother want to be?","does",["do","is","are"],"1"],
+["A teacher ____ children to read.","teaches",["teach","teachs","teaching"],"2"],
+["Firefighters ____ fires.","stop",["stops","stoping","stopes"],"2"],
+["The baker ____ bread every morning.","makes",["make","making","maked"],"2"],
+["Teachers ____ work in hospitals.","don't",["doesn't","isn't","aren't"],"2"],
+["The pilot ____ fly a bus.","doesn't",["don't","isn't","not"],"2"],
+["____ a nurse help sick people?","Does",["Do","Is","Are"],"2"],
+["____ farmers grow vegetables?","Do",["Does","Is","Are"],"2"],
+["My uncle ____ a fire truck.","drives",["drive","drivs","driving"],"2"],
+["She ____ her homework after school.","does",["do","dos","doing"],"2"],
+["The dentist ____ teeth.","fixes",["fix","fixs","fixing"],"2"],
+["My dad ____ a small shop.","has",["have","haves","having"],"2"],
+["Where ____ a nurse work?","does",["do","is","are"],"3"],
+["What ____ you want to be?","do",["does","is","are"],"3"],
+["Who ____ the class? Mrs. Lee does.","teaches",["teach","teachs","teaching"],"3"],
+["Why ____ the children laugh?","do",["does","is","are"],"3"],
+["When ____ Dad start work?","does",["do","is","are"],"3"],
+["How ____ Mom go to work?","does",["do","is","are"],"3"],
+["The shop opens ____ 8 o'clock.","at",["in","on"],"4"],
+["The baker wakes up ____ the morning.","in",["at","on"],"4"],
+["My dad works ____ Monday.","on",["at","in"],"4"],
+["Firefighters work ____ night.","at",["in","on"],"4"],
+["My birthday is ____ May.","in",["at","on"],"4"],
+["We have a party ____ Friday.","on",["at","in"],"4"],
+["School ends ____ 2:30.","at",["in","on"],"4"],
+["It is cold ____ winter.","in",["at","on"],"4"],
+["The library opens ____ Saturdays.","on",["at","in"],"4"],
+["The bakery closes ____ noon.","at",["in","on"],"4"]
+].map(function(r){return {s:r[0],a:r[1],w:r[2],u:r[3]}});
+
+/* [subject, base verb, rest, takes s?, correct full sentence] */
+var ADDS=[
+["The nurse","help","sick people.",true,"The nurse helps sick people."],
+["Doctors","help","sick people.",false,"Doctors help sick people."],
+["My mother","teach","at a school.",true,"My mother teaches at a school."],
+["We","work","in a team.",false,"We work in a team."],
+["She doesn't","work","on Sunday.",false,"She doesn't work on Sunday."],
+["The mechanic","fix","old cars.",true,"The mechanic fixes old cars."],
+["They","clean","the park.",false,"They clean the park."],
+["A farmer","grow","vegetables.",true,"A farmer grows vegetables."],
+["I","study","English.",false,"I study English."],
+["Nora","study","at the library.",true,"Nora studies at the library."],
+["The firefighters","drive","a red truck.",false,"The firefighters drive a red truck."],
+["Does he","want","to help?",false,"Does he want to help?"],
+["My dad","watch","the news.",true,"My dad watches the news."],
+["You","need","a helper.",false,"You need a helper."],
+["The baby","go","to sleep at eight.",true,"The baby goes to sleep at eight."],
+["The children don't","like","noise.",false,"The children don't like noise."],
+["The librarian","have","many books.",true,"The librarian has many books."],
+["It doesn't","rain","in the desert.",false,"It doesn't rain in the desert."],
+["The chef","cook","in a big kitchen.",true,"The chef cooks in a big kitchen."],
+["Do the girls","like","teamwork?",false,"Do the girls like teamwork?"]
+].map(function(r){return {pre:r[0],v:r[1],post:r[2],y:r[3],full:r[4],u:"2"}});
+
+/* [sentence, correct subject, 3 wrong subjects, single? (true = verb has -s)] */
+var WHO=[
+["____ helps sick people.","She",["They","We","You"],true],
+["____ teach children.","Teachers",["He","She","A teacher"],false],
+["____ fixes broken cars.","A mechanic",["We","Mechanics","They"],true],
+["____ don't work on Sunday.","We",["He","My mother","The baker"],false],
+["____ doesn't fly planes.","My dad",["I","They","Firefighters"],true],
+["____ drive big red trucks.","Firefighters",["A firefighter","She","He"],false],
+["____ cooks in a restaurant.","The chef",["The chefs","They","You"],true],
+["____ study at school.","I",["She","He","Nora"],false],
+["____ grows vegetables.","A farmer",["Farmers","We","They"],true],
+["____ doesn't want to be a pilot.","He",["I","They","You"],true],
+["____ do their homework at night.","The girls",["She","The girl","He"],false],
+["____ does her homework at night.","My sister",["My sisters","We","They"],true],
+["____ don't like fish.","You",["He","She","It"],false],
+["____ bakes bread in the morning.","The baker",["The bakers","They","I"],true]
+].map(function(r){return {s:r[0],a:r[1],w:r[2],y:r[3],u:"2"}});
+
+/* [question with ____, clue answer, correct word] */
+var QW=[
+["____ does a nurse work?","In a hospital.","Where"],
+["____ helps sick people?","A nurse.","Who"],
+["____ does a baker make?","Bread.","What"],
+["____ does the school open?","At 8 o'clock.","When"],
+["____ do doctors wear masks?","Because they keep germs away.","Why"],
+["____ do you go to school?","By bus.","How"],
+["____ is your teacher?","Mrs. Lee.","Who"],
+["____ does she want to be?","A pilot.","What"],
+["____ do farmers grow vegetables?","On a farm.","Where"],
+["____ are you sad?","Because I lost my book.","Why"],
+["____ do you go to bed?","At nine o'clock.","When"],
+["____ do you help at home?","I wash the dishes.","How"],
+["____ is your best friend?","Sara.","Who"],
+["____ does a firefighter do?","He puts out fires.","What"]
+].map(function(r){return {s:r[0],c:r[1],a:r[2],u:"3"}});
+var QPOOL=["Who","What","Where","When","Why","How"];
+
+var MODE_TITLE={wo:"🧩 Build the Sentence",spell:"🎧 Dictation",tf:"✅ True or False ❌",fill:"🍭 Fill the Gap",adds:"➕ Add -s or No -s?",who:"🕵️‍♀️ Who Is It?",qword:"❓ Question Words"};
+var PRAISE=["Amazing! 🌟","Super job! 💖","You're a star! ⭐","Brilliant! 🌈","Wow, perfect! 🦄","Fantastic! 🎀","Great thinking! 🧠✨","Yes! You got it! 🍭","Awesome! 🎈","Superstar! 🌸"];
+var OOPS=["Almost! 🌸","Good try! 💪","Next time! 🌈","Keep going! ✨","Not yet, but you can do it! 💖"];
+
+/* ============ HELPERS ============ */
+var $=function(i){return document.getElementById(i)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function show(id){['menu','sub','tips','wo','game','quiz','end'].forEach(function(x){$(x).style.display=x===id?'block':'none'});window.scrollTo(0,0)}
+function norm(s){return s.toLowerCase().replace(/[^a-z]/g,'')}
+var COLORS=['#ff5fa2','#ff9f1c','#2ec4b6','#8e6bff','#3d9bff','#ef6f6c','#4cc76b','#b05cd6'];
+function confetti(){
+  var e=['⭐','🎉','🌈','✨','💖','🦄','🎀','🍭','🎈','🌸'];
+  for(var i=0;i<22;i++){var s=document.createElement('span');s.className='fall';
+    s.textContent=e[Math.floor(Math.random()*e.length)];
+    s.style.left=Math.random()*95+'vw';s.style.animationDelay=(Math.random()*.6)+'s';
+    document.body.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),3200)}
+}
+var streak=0,pool=[],idx=0,wrong=[],score=0,answered=false,round=1,mode='wo',lastRestart=null,cq=null;
+function streakMsg(){return streak>=3?'<div class="combo">🔥 '+streak+' in a row!</div>':''}
+function good(el,extra){streak++;score++;el.className='fb good';el.innerHTML='<b>'+rnd(PRAISE)+'</b>'+(extra?'<br>'+extra:'')+streakMsg();confetti()}
+function bad(el,extra){streak=0;el.className='fb bad';el.innerHTML='<b>'+rnd(OOPS)+'</b>'+(extra?'<br>'+extra:'')}
+
+/* ============ BUILD ITEMS ============ */
+function srcFor(m){return {wo:WO,spell:DICT,tf:TF,fill:FILL,adds:ADDS,who:WHO,qword:QW}[m]}
+function buildItems(m,u){return srcFor(m).filter(function(r){return u==='both'||r.u===u}).map(function(o){return {k:m,o:o}})}
+function roundSize(m,n){return Math.min(n,m==='spell'?12:10)}
+function unitsFor(m){var u=[];srcFor(m).forEach(function(r){if(u.indexOf(r.u)<0)u.push(r.u)});
+  var order=['1','2','3','4','s','p'];return order.filter(function(x){return u.indexOf(x)>-1})}
+
+/* ============ WORD ORDER ============ */
+var bank=[],slot=[];
+function startWO(items,r){pool=shuffle(items);idx=0;wrong=[];score=0;streak=0;round=r;show('wo');loadWO()}
+function loadWO(){
+  answered=false;var o=pool[idx].o;
+  $('wprog').textContent='Sentence '+(idx+1)+' of '+pool.length;
+  $('wscore').textContent='⭐ '+score;
+  $('wbar').style.width=(idx/pool.length*100)+'%';
+  $('wround').textContent=round>1?'💪 Practice round — tap the words':'🧩 Tap the words to make a sentence';
+  var toks=o.a.split(' '),b;
+  for(var t=0;t<12;t++){b=shuffle(toks.map(function(x,i){return {t:x,c:i}}));if(b.map(function(c){return c.t}).join(' ')!==o.a)break}
+  bank=b;slot=[];$('wfb').className='fb';$('wslot').className='slot';
+  $('wact').textContent='Check ✓';$('wact').disabled=false;renderWO();
+}
+function chipBtn(c,fn){var b=document.createElement('button');b.className='chip';b.textContent=c.t;b.style.background=COLORS[c.c%COLORS.length];b.onclick=fn;return b}
+function renderWO(){
+  var s=$('wslot'),b=$('wbank');s.innerHTML='';b.innerHTML='';
+  slot.forEach(function(c,k){s.appendChild(chipBtn(c,function(){if(answered)return;slot.splice(k,1);bank.push(c);renderWO()}))});
+  bank.forEach(function(c,k){b.appendChild(chipBtn(c,function(){if(answered)return;bank.splice(k,1);slot.push(c);renderWO()}))});
+}
+function checkWO(){
+  var o=pool[idx].o;
+  if(slot.length<o.a.split(' ').length){$('wfb').className='fb bad';$('wfb').innerHTML='Use all the words! 🧩';return}
+  answered=true;var ans=slot.map(function(c){return c.t}).join(' ');
+  if(ans===o.a){$('wslot').className='slot good';good($('wfb'),'✅ '+o.a)}
+  else{$('wslot').className='slot bad';bad($('wfb'),'The correct sentence is:<br><b>'+o.a+'</b>');wrong.push(pool[idx])}
+  $('wscore').textContent='⭐ '+score;
+  $('wact').textContent=idx+1<pool.length?'Next ➜':'Finish 🎉';
+}
+function nextWO(){idx++;if(idx>=pool.length)finish();else loadWO()}
+$('wact').onclick=function(){answered?nextWO():checkWO()};
+$('wclear').onclick=function(){if(answered)return;bank=bank.concat(slot);slot=[];renderWO()};
+
+/* ============ DICTATION ============ */
+var hinted=false;
+function speak(t,rate){
+  if(!window.speechSynthesis){return}
+  speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate||.8;
+  var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)});if(v.length)u.voice=v[0];
+  speechSynthesis.speak(u);
+}
+function startSpell(items,r){pool=shuffle(items);idx=0;wrong=[];score=0;streak=0;round=r;show('game');loadS()}
+function loadS(){
+  answered=false;hinted=false;var o=pool[idx].o;
+  $('prog').textContent='Word '+(idx+1)+' of '+pool.length;
+  $('score').textContent='⭐ '+score;
+  $('bar').style.width=(idx/pool.length*100)+'%';
+  $('roundlabel').textContent=round>1?'💪 Practice round — listen and write':'🎧 Listen and write the word';
+  $('emoji').textContent=o.e;
+  $('pattern').textContent=o.w.split('').map(function(){return '_'}).join(' ');
+  $('ans').value='';$('ans').disabled=false;$('gfb').className='fb';
+  $('act').textContent='Check ✓';$('hint').style.display='block';
+  setTimeout(function(){speak(o.w);$('ans').focus()},250);
+}
+function checkS(){
+  var o=pool[idx].o,v=$('ans').value;
+  if(!norm(v)){return}
+  answered=true;$('ans').disabled=true;$('hint').style.display='none';$('pattern').textContent=o.w.split('').join(' ');
+  if(norm(v)===norm(o.w)){good($('gfb'),'<b>'+o.w+'</b> — '+o.s)}
+  else{bad($('gfb'),'The word is <b>'+o.w+'</b>.<br>'+o.s);wrong.push(pool[idx])}
+  $('score').textContent='⭐ '+score;$('act').textContent=idx+1<pool.length?'Next ➜':'Finish 🎉';
+}
+function nextS(){idx++;if(idx>=pool.length)finish();else loadS()}
+$('act').onclick=function(){answered?nextS():checkS()};
+$('listen').onclick=function(){speak(pool[idx].o.w)};
+$('listens').onclick=function(){speak(pool[idx].o.s,.85)};
+$('hint').onclick=function(){if(answered)return;var w=pool[idx].o.w;
+  $('pattern').textContent=w.charAt(0).toUpperCase()+w.slice(1).split('').map(function(){return ' _'}).join('');$('ans').focus()};
+
+/* ============ QUIZ (tf, fill, adds, who, qword) ============ */
+function makeQ(it){
+  var o=it.o,k=it.k,opts,ans,q,lbl,clue='',exp;
+  if(k==='tf'){lbl='✅ Is this sentence correct?';q='“'+o.s+'”';opts=['True ✅','False ❌'];ans=o.t?0:1;exp=o.x;return{lbl:lbl,q:q,clue:clue,opts:opts,ans:ans,exp:exp,fixed:true}}
+  if(k==='fill'){lbl='🍭 Choose the missing word';q=o.s.replace('____','<span class="gap">____</span>');
+    opts=shuffle([o.a].concat(o.w));ans=opts.indexOf(o.a);exp='✅ '+o.s.replace('____','<b>'+o.a+'</b>');return{lbl:lbl,q:q,clue:clue,opts:opts,ans:ans,exp:exp}}
+  if(k==='adds'){lbl='➕ Does the verb take -s?';q=o.pre+' <span class="gap">___</span> <span style="color:#8e6bff">('+o.v+')</span> '+o.post;
+    opts=['➕ Yes: add -s / -es','➖ No: no -s'];ans=o.y?0:1;
+    exp='✅ <b>'+o.full+'</b><br>'+(o.y?'One person or thing (he / she / it) → add -s or -es.':'I / you / we / they, many people, or after do / does / doesn\'t / don\'t → no -s.');
+    return{lbl:lbl,q:q,clue:clue,opts:opts,ans:ans,exp:exp,fixed:true}}
+  if(k==='who'){lbl='🕵️‍♀️ Look at the verb. Who is it?';q=o.s.replace('____','<span class="gap">____</span>');
+    opts=shuffle([o.a].concat(o.w));ans=opts.indexOf(o.a);
+    exp='✅ '+o.s.replace('____','<b>'+o.a+'</b>')+'<br>'+(o.y?'The verb has -s (or it is doesn\'t / does), so the subject is he / she / it / one person.':'The verb has no -s, so the subject is I / you / we / they / many people.');
+    return{lbl:lbl,q:q,clue:clue,opts:opts,ans:ans,exp:exp}}
+  if(k==='qword'){lbl='❓ Choose the question word';clue='💬 Answer: '+o.c;q=o.s.replace('____','<span class="gap">____</span>');
+    var wr=shuffle(QPOOL.filter(function(x){return x!==o.a})).slice(0,3);opts=shuffle([o.a].concat(wr));ans=opts.indexOf(o.a);
+    exp='✅ '+o.s.replace('____','<b>'+o.a+'</b>')+'<br>'+({Who:'Who asks about a person.',What:'What asks about a thing.',Where:'Where asks about a place.',When:'When asks about a time.',Why:'Why asks about a reason.',How:'How asks about the way.'})[o.a];
+    return{lbl:lbl,q:q,clue:clue,opts:opts,ans:ans,exp:exp}}
+}
+function startQuiz(items,r){pool=shuffle(items);idx=0;wrong=[];score=0;streak=0;round=r;show('quiz');loadQ()}
+function loadQ(){
+  answered=false;cq=makeQ(pool[idx]);
+  $('qprog').textContent='Question '+(idx+1)+' of '+pool.length;
+  $('qscore').textContent='⭐ '+score;
+  $('qbar').style.width=(idx/pool.length*100)+'%';
+  $('qlbl').textContent=(round>1?'💪 Practice round — ':'')+cq.lbl;
+  var c=$('qclue');if(cq.clue){c.style.display='block';c.textContent=cq.clue}else c.style.display='none';
+  $('qtext').innerHTML=cq.q;
+  var box=$('qopts');box.innerHTML='';
+  cq.opts.forEach(function(t,i){var b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=function(){pickQ(i,b)};box.appendChild(b)});
+  $('qfb').className='fb';$('qnext').style.display='none';
+}
+function pickQ(i,btn){
+  if(answered)return;answered=true;
+  var bs=$('qopts').children;bs[cq.ans].className='opt good';
+  if(i===cq.ans){good($('qfb'),cq.exp)}else{btn.className='opt bad';bad($('qfb'),cq.exp);wrong.push(pool[idx])}
+  $('qscore').textContent='⭐ '+score;
+  $('qnext').textContent=idx+1<pool.length?'Next ➜':'Finish 🎉';$('qnext').style.display='block';
+}
+function nextQ(){idx++;if(idx>=pool.length)finish();else loadQ()}
+$('qnext').onclick=function(){if(answered)nextQ()};
+
+/* ============ END / LAUNCH ============ */
+function finish(){
+  show('end');var n=pool.length,p=score/n;
+  var st=p>=.9?'🌟🌟🌟':p>=.6?'🌟🌟':'🌟';
+  $('stars').textContent=st;
+  $('emsg').textContent=p>=.9?'Superstar team! 🦄🎉':p>=.6?'Great work! 🌈':'Good try! Let\'s practice! 💖';
+  $('escore').textContent='You got '+score+' out of '+n+' ⭐';
+  $('retry').style.display=wrong.length?'block':'none';
+  if(p>=.6)confetti();
+}
+function run(m,items,r){m==='wo'?startWO(items,r):m==='spell'?startSpell(items,r):startQuiz(items,r)}
+function launch(m,u){
+  mode=m;var items=buildItems(m,u);
+  lastRestart=function(){run(m,shuffle(items).slice(0,roundSize(m,items.length)),1)};
+  lastRestart();
+}
+function openSub(m){
+  var us=unitsFor(m);if(us.length<=1){launch(m,'both');return}
+  $('subtitle').textContent=MODE_TITLE[m]+' — which part?';
+  var box=$('subbtns');box.innerHTML='';
+  us.forEach(function(u){
+    var n=buildItems(m,u).length;
+    var b=document.createElement('button');b.className='big '+UNIT_CLASS[u];
+    b.innerHTML=UNIT_NAMES[u]+'<small>'+roundSize(m,n)+' questions</small>';b.onclick=function(){launch(m,u)};box.appendChild(b)});
+  var all=buildItems(m,'both').length;
+  var a=document.createElement('button');a.className='big c8';a.innerHTML='🎲 All parts<small>'+roundSize(m,all)+' mixed questions</small>';a.onclick=function(){launch(m,'both')};box.appendChild(a);
+  show('sub');
+}
+document.querySelectorAll('#menu button[data-mode]').forEach(function(b){b.onclick=function(){mode=b.getAttribute('data-mode');openSub(mode)}});
+$('tipsbtn').onclick=function(){show('tips')};
+$('tipsback').onclick=function(){show('menu')};
+$('subback').onclick=function(){show('menu')};
+['wmenu','qmenu','gmenu','emenu'].forEach(function(i){$(i).onclick=function(){if(window.speechSynthesis)speechSynthesis.cancel();show('menu')}});
+$('retry').onclick=function(){var w=wrong.slice();run(mode,w,round+1)};
+$('again').onclick=function(){if(lastRestart)lastRestart()};
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;
+  if($('wo').style.display==='block'){e.preventDefault();$('wact').click()}
+  else if($('game').style.display==='block'){e.preventDefault();$('act').click()}
+  else if($('quiz').style.display==='block'&&answered){e.preventDefault();nextQ()}
+});
+if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}
+show('menu');
+</script>
+</body>
+</html>
