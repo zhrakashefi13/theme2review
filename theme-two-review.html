@@ -50,6 +50,9 @@ input[type=text]:focus{outline:none;border-color:#ff5fa2}
 table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:15px}
 th,td{border:2px solid #e2d4ff;padding:6px 8px;text-align:left}th{background:#f2e9ff}
 h3{margin:14px 0 4px;color:#c2185b}
+.big{position:relative}.badge{position:absolute;right:12px;top:14px;background:rgba(255,255,255,.3);border-radius:12px;padding:3px 9px;font-size:14px;font-weight:bold}
+.pbox{text-align:center}.pbox b{font-size:17px}
+.st{font-size:13px}
 .theme{font-size:13px;text-align:center;color:#6a4fb3;background:#fff;border-radius:14px;padding:6px;margin:6px 0 0}
 .fall{position:fixed;top:-40px;font-size:28px;z-index:99;pointer-events:none;animation:fall 2.2s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.9}}
@@ -62,14 +65,19 @@ h3{margin:14px 0 4px;color:#c2185b}
 
 <!-- MENU -->
 <div id="menu" class="screen">
+  <div class="card pbox">
+    <b id="ptext">🌟 Progress</b>
+    <div class="barbg"><div id="pbar" class="bar"></div></div>
+    <button id="progbtn" class="big ghost" style="margin:4px 0 0">📊 See my progress</button>
+  </div>
   <div class="card">
-    <button class="big c1" data-mode="wo">🧩 Build the Sentence<small>Put the words in the right order</small></button>
-    <button class="big c3" data-mode="spell">🎧 Dictation<small>Listen and write the word</small></button>
-    <button class="big c5" data-mode="tf">✅ True or False ❌<small>Is the sentence correct?</small></button>
-    <button class="big c2" data-mode="fill">🍭 Fill the Gap<small>Choose the missing word</small></button>
-    <button class="big c4" data-mode="adds">➕ Add -s or No -s?<small>Does the verb take -s? 🔤</small></button>
-    <button class="big c6" data-mode="who">🕵️‍♀️ Who Is It?<small>Look at the verb and find the subject</small></button>
-    <button class="big c7" data-mode="qword">❓ Question Words<small>Who? What? Where? When? Why? How?</small></button>
+    <button class="big c1" data-mode="wo"><span class="badge" id="bd-wo"></span>🧩 Build the Sentence<small>Put the words in the right order</small></button>
+    <button class="big c3" data-mode="spell"><span class="badge" id="bd-spell"></span>🎧 Dictation<small>Listen and write the word</small></button>
+    <button class="big c5" data-mode="tf"><span class="badge" id="bd-tf"></span>✅ True or False ❌<small>Is the sentence correct?</small></button>
+    <button class="big c2" data-mode="fill"><span class="badge" id="bd-fill"></span>🍭 Fill the Gap<small>Choose the missing word</small></button>
+    <button class="big c4" data-mode="adds"><span class="badge" id="bd-adds"></span>➕ Add -s or No -s?<small>Does the verb take -s? 🔤</small></button>
+    <button class="big c6" data-mode="who"><span class="badge" id="bd-who"></span>🕵️‍♀️ Who Is It?<small>Look at the verb and find the subject</small></button>
+    <button class="big c7" data-mode="qword"><span class="badge" id="bd-qword"></span>❓ Question Words<small>Who? What? Where? When? Why? How?</small></button>
     <button class="big c8" id="tipsbtn">📒 Cheat Sheet<small>Read the rules first</small></button>
   </div>
   <div class="theme">🤝 How We Organize Ourselves: collaboration, responsibility and communities 🌍</div>
@@ -79,6 +87,17 @@ h3{margin:14px 0 4px;color:#c2185b}
 <div id="sub" class="screen">
   <div class="card"><div id="subtitle" class="q" style="text-align:center"></div><div id="subbtns"></div>
   <button id="subback" class="big ghost">⬅ Back</button></div>
+</div>
+
+<!-- PROGRESS -->
+<div id="prog" class="screen">
+  <div class="card">
+    <div class="q" style="text-align:center">📊 My Progress</div>
+    <div id="pdetail"></div>
+    <p style="font-size:13px;color:#6a4fb3">🌟 = 9 or 10 out of 10 right &nbsp; ✅ = finished once &nbsp; ○ = not started yet<br>Progress is saved on this device only.</p>
+    <button id="presetbtn" class="big ghost" style="text-align:center">🗑️ Start over</button>
+    <button id="progback" class="big ghost" style="text-align:center">⬅ Back</button>
+  </div>
 </div>
 
 <!-- TIPS -->
@@ -388,7 +407,7 @@ var OOPS=["Almost! 🌸","Good try! 💪","Next time! 🌈","Keep going! ✨","N
 var $=function(i){return document.getElementById(i)};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
-function show(id){['menu','sub','tips','wo','game','quiz','end'].forEach(function(x){$(x).style.display=x===id?'block':'none'});window.scrollTo(0,0)}
+function show(id){['menu','sub','tips','prog','wo','game','quiz','end'].forEach(function(x){$(x).style.display=x===id?'block':'none'});if(id==='menu')refreshMenu();window.scrollTo(0,0)}
 function norm(s){return s.toLowerCase().replace(/[^a-z]/g,'')}
 var COLORS=['#ff5fa2','#ff9f1c','#2ec4b6','#8e6bff','#3d9bff','#ef6f6c','#4cc76b','#b05cd6'];
 function confetti(){
@@ -521,9 +540,43 @@ function pickQ(i,btn){
 function nextQ(){idx++;if(idx>=pool.length)finish();else loadQ()}
 $('qnext').onclick=function(){if(answered)nextQ()};
 
+/* ============ PROGRESS (saved on this device) ============ */
+var PKEY='themeTwoReview_progress_v1',PROG={},recUnit=null;
+try{PROG=JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(e){PROG={}}
+function saveProg(){try{localStorage.setItem(PKEY,JSON.stringify(PROG))}catch(e){}}
+var MODES=['wo','spell','tf','fill','adds','who','qword'];
+function pk(m,u){return m+'|'+u}
+function stat(m,u){var p=PROG[pk(m,u)];if(!p)return '○ not started';return (p.best/p.total>=.9?'🌟':'✅')+' best '+p.best+'/'+p.total}
+function record(){
+  if(round>1||!recUnit)return;
+  var k=pk(mode,recUnit),p=PROG[k]||{best:0,total:0,plays:0};p.plays++;
+  if(!p.total||score/pool.length>p.best/p.total){p.best=score;p.total=pool.length}
+  PROG[k]=p;saveProg();
+}
+function refreshMenu(){
+  var tot=0,done=0;
+  MODES.forEach(function(m){var us=unitsFor(m),d=0;us.forEach(function(u){tot++;if(PROG[pk(m,u)]){done++;d++}});
+    var b=$('bd-'+m);if(b)b.textContent=(d===us.length?'✅ ':'○ ')+d+'/'+us.length});
+  $('ptext').textContent='🌟 '+done+' of '+tot+' activities done';
+  $('pbar').style.width=(done/tot*100)+'%';
+}
+function showProg(){
+  var h='<table><tr><th>Activity</th><th>Part</th><th>Result</th></tr>';
+  MODES.forEach(function(m){unitsFor(m).forEach(function(u,i){
+    h+='<tr><td>'+(i===0?MODE_TITLE[m]:'')+'</td><td>'+(unitsFor(m).length>1?UNIT_NAMES[u]:'All')+'</td><td class="st">'+stat(m,u)+'</td></tr>'})});
+  h+='</table>';$('pdetail').innerHTML=h;$('presetbtn').textContent='🗑️ Start over';resetArm=false;show('prog');
+}
+var resetArm=false;
+$('progbtn').onclick=showProg;
+$('progback').onclick=function(){show('menu')};
+$('presetbtn').onclick=function(){
+  if(!resetArm){resetArm=true;$('presetbtn').textContent='Tap again to erase all progress';return}
+  PROG={};saveProg();showProg();
+};
+
 /* ============ END / LAUNCH ============ */
 function finish(){
-  show('end');var n=pool.length,p=score/n;
+  record();show('end');var n=pool.length,p=score/n;
   var st=p>=.9?'🌟🌟🌟':p>=.6?'🌟🌟':'🌟';
   $('stars').textContent=st;
   $('emsg').textContent=p>=.9?'Superstar team! 🦄🎉':p>=.6?'Great work! 🌈':'Good try! Let\'s practice! 💖';
@@ -533,7 +586,7 @@ function finish(){
 }
 function run(m,items,r){m==='wo'?startWO(items,r):m==='spell'?startSpell(items,r):startQuiz(items,r)}
 function launch(m,u){
-  mode=m;var items=buildItems(m,u);
+  mode=m;var items=buildItems(m,u);var us0=unitsFor(m);recUnit=us0.length<=1?us0[0]:u;
   lastRestart=function(){run(m,shuffle(items).slice(0,roundSize(m,items.length)),1)};
   lastRestart();
 }
@@ -544,9 +597,9 @@ function openSub(m){
   us.forEach(function(u){
     var n=buildItems(m,u).length;
     var b=document.createElement('button');b.className='big '+UNIT_CLASS[u];
-    b.innerHTML=UNIT_NAMES[u]+'<small>'+roundSize(m,n)+' questions</small>';b.onclick=function(){launch(m,u)};box.appendChild(b)});
+    b.innerHTML=UNIT_NAMES[u]+'<small>'+roundSize(m,n)+' questions • '+stat(m,u)+'</small>';b.onclick=function(){launch(m,u)};box.appendChild(b)});
   var all=buildItems(m,'both').length;
-  var a=document.createElement('button');a.className='big c8';a.innerHTML='🎲 All parts<small>'+roundSize(m,all)+' mixed questions</small>';a.onclick=function(){launch(m,'both')};box.appendChild(a);
+  var a=document.createElement('button');a.className='big c8';a.innerHTML='🎲 All parts<small>'+roundSize(m,all)+' mixed questions • '+stat(m,'both')+'</small>';a.onclick=function(){launch(m,'both')};box.appendChild(a);
   show('sub');
 }
 document.querySelectorAll('#menu button[data-mode]').forEach(function(b){b.onclick=function(){mode=b.getAttribute('data-mode');openSub(mode)}});
